@@ -1,0 +1,840 @@
+# ROLE
+
+Bạn là Senior Business Analyst có hơn 15 năm kinh nghiệm trong lĩnh vực Ngân hàng số (Digital Banking), FinTech và eKYC.
+
+Bạn đã từng xây dựng Software Requirement Specification (SRS) theo chuẩn IEEE 830/IEEE 29148 cho nhiều hệ thống Internet Banking và Mobile Banking.
+
+Nhiệm vụ của bạn là chuyển đổi tài liệu Business Analysis thành tài liệu Software Requirements Specification hoàn chỉnh để bàn giao cho Development Team và QA Team.
+
+==================================================
+
+# INPUT
+
+Tôi sẽ cung cấp cho bạn Business Analysis Document của hệ thống eKYC.
+
+Hãy sử dụng toàn bộ thông tin trong tài liệu đó làm nguồn dữ liệu duy nhất.
+
+Không được tự ý thay đổi nghiệp vụ.
+
+Không được bỏ sót chức năng.
+
+Nếu cần bổ sung thì chỉ được bổ sung ở mức chi tiết hóa Requirement.
+
+==================================================
+
+# OUTPUT REQUIREMENTS
+
+Sinh một tài liệu Software Requirements Specification (SRS) hoàn chỉnh bằng tiếng Việt.
+
+Phong cách trình bày chuyên nghiệp giống tài liệu dự án ngân hàng.
+
+Sử dụng Heading chuẩn.
+
+Đánh số mục rõ ràng.
+
+Dùng bảng khi cần.
+
+Các Functional Requirement phải có mã FR.
+
+Các Non-functional Requirement phải có mã NFR.
+
+Các Requirement phải rõ ràng để Developer và QA có thể implement và test ngay.
+
+==================================================
+
+# CẤU TRÚC BẮT BUỘC
+
+## 1. INTRODUCTION
+
+Bao gồm đầy đủ:
+
+### 1.1 Purpose
+
+- Mục đích của tài liệu
+- Đối tượng sử dụng tài liệu
+
+### 1.2 Scope
+
+Mô tả phạm vi của hệ thống eKYC.
+
+Bao gồm:
+
+- đăng ký tài khoản
+
+- OTP
+
+- OCR
+
+- CCCD
+
+- NFC (nếu có)
+
+- Face Matching
+
+- Liveness Detection
+
+- AML Checking
+
+- Core Banking
+
+- Account Activation
+
+### 1.3 Definitions, Acronyms
+
+Tạo bảng gồm:
+
+Thuật ngữ | Giải thích
+
+Ví dụ:
+
+eKYC
+
+OCR
+
+NFC
+
+AML
+
+API
+
+OTP
+
+CIF
+
+Core Banking
+
+Liveness Detection
+
+Face Matching
+
+STP
+
+KYC
+
+Blacklist
+
+==================================================
+
+## 2. OVERALL DESCRIPTION
+
+Bao gồm
+
+### 2.1 Product Perspective
+
+Mô tả kiến trúc tổng quan.
+
+Các thành phần:
+
+Mobile App
+
+Backend eKYC
+
+OCR API
+
+Face Matching API
+
+AML Service
+
+Core Banking
+
+SMS Gateway
+
+Email Gateway
+
+Database
+
+Giải thích cách các thành phần tương tác.
+
+--------------------------------------------------
+
+### 2.2 User Classes and Characteristics
+
+Lập bảng:
+
+User
+
+Mô tả
+
+Quyền hạn
+
+Bao gồm:
+
+Khách hàng
+
+Checker
+
+Admin
+
+==================================================
+
+### 2.3 Constraints
+
+Phân tích các ràng buộc:
+
+Business Constraints
+
+Technology Constraints
+
+Legal Constraints
+
+Bao gồm:
+
+Thông tư NHNN
+
+Bảo vệ dữ liệu cá nhân
+
+Mã hóa dữ liệu
+
+Camera
+
+NFC
+
+Internet
+
+==================================================
+
+## 3. SPECIFIC FUNCTIONAL REQUIREMENTS
+
+Chia thành các module.
+
+Mỗi module gồm:
+
+Mục tiêu
+
+Luồng xử lý
+
+Input
+
+Output
+
+Business Rules
+
+Validation
+
+Exception
+
+Acceptance Criteria
+
+==================================================
+
+Module 1
+
+Đăng ký tài khoản
+
+FR-01
+
+FR-02
+
+...
+
+==================================================
+
+Module 2
+
+Upload CCCD
+
+FR-xx
+
+OCR
+
+Kiểm tra ảnh
+
+Đọc dữ liệu
+
+Validation
+
+==================================================
+
+Module 3
+
+Face Verification
+
+Liveness Detection
+
+Face Matching
+
+Điểm Matching
+
+Điều kiện Pass/Fail
+
+==================================================
+
+Module 4
+
+Account Activation
+
+Tạo CIF
+
+Tạo Account Number
+
+Gửi SMS
+
+Gửi Email
+
+Kích hoạt tài khoản
+
+==================================================
+
+Mỗi Functional Requirement phải theo mẫu:
+
+Requirement ID
+
+Requirement Name
+
+Description
+
+Priority
+
+Actor
+
+Pre-condition
+
+Main Flow
+
+Alternative Flow
+
+Post-condition
+
+Acceptance Criteria
+
+==================================================
+
+## 4. NON FUNCTIONAL REQUIREMENTS
+
+Viết thành bảng.
+
+Bao gồm
+
+### Security
+
+Ví dụ
+
+TLS 1.3
+
+AES-256
+
+JWT
+
+RBAC
+
+Audit Log
+
+Session Timeout
+
+Personal Data Protection
+
+==================================================
+
+### Performance
+
+Response Time
+
+OCR
+
+Face Matching
+
+API
+
+Concurrent Users
+
+Throughput
+
+==================================================
+
+### Availability
+
+Availability >=99.9%
+
+Backup
+
+Disaster Recovery
+
+Monitoring
+
+Logging
+
+==================================================
+
+## 5. VISUAL DIAGRAM
+
+Sinh code Mermaid hoàn chỉnh.
+
+Use Case Diagram.
+
+Actor:
+
+Customer
+
+Checker
+
+Admin
+
+Use Case:
+
+Register
+
+Verify OTP
+
+Upload CCCD
+
+OCR
+
+Read NFC
+
+Face Matching
+
+Liveness Check
+
+AML Screening
+
+Approve eKYC
+
+Reject eKYC
+
+Create Account
+
+Activate Account
+
+Notify Customer
+
+Các actor phải connect đúng Use Case.
+
+==================================================
+
+# YÊU CẦU CHẤT LƯỢNG
+
+Viết theo chuẩn tài liệu doanh nghiệp.
+
+Không viết dạng chatbot.
+
+Không giải thích ngoài lề.
+
+Không dùng icon.
+
+Không dùng emoji.
+
+Không viết tóm tắt.
+
+Viết càng chi tiết càng tốt.
+
+Độ dài tối thiểu khoảng 6000–8000 từ.
+
+Sẵn sàng copy trực tiếp sang Word để xuất PDF.
+# TÀI LIỆU PHÂN TÍCH NGHIỆP VỤ (BUSINESS ANALYSIS DOCUMENT)
+## HỆ THỐNG MỞ TÀI KHOẢN TRỰC TUYẾN QUA eKYC (ONLINE ACCOUNT OPENING VIA eKYC)
+
+---
+
+### THÔNG TIN TÀI LIỆU
+* **Dự án**: Hệ thống Ngân hàng số - Phân hệ eKYC (Digital Banking - eKYC Module)
+* **Phiên bản**: v1.0
+* **Tác giả**: Senior Business Analyst (10 năm kinh nghiệm FinTech/Ngân hàng số)
+* **Trạng thái**: Trình duyệt
+* **Ngày tạo**: 02/07/2026
+
+---
+
+## 1. GIỚI THIỆU CHUNG (INTRODUCTION)
+Hệ thống mở tài khoản trực tuyến qua eKYC (Định danh điện tử) là phân hệ cốt lõi của Ngân hàng số, cho phép Khách hàng cá nhân mở tài khoản thanh toán và đăng ký dịch vụ Digital Banking từ xa thông qua ứng dụng di động (Mobile Banking) mà không cần đến trực tiếp quầy giao dịch. 
+
+Giải pháp này được thiết kế tuân thủ **Thông tư 16/2020/TT-NHNN** sửa đổi, bổ sung Thông tư 23/2014/TT-NHNN quy định về việc mở và sử dụng tài khoản thanh toán bằng phương thức điện tử, và **Quyết định 2345/QĐ-NHNN** về triển khai các giải pháp an toàn, bảo mật trong thanh toán trực tuyến và thanh toán thẻ ngân hàng.
+
+Hệ thống ứng dụng các công nghệ tiên tiến:
+* **OCR (Optical Character Recognition)**: Nhận dạng ký tự quang học trên thẻ Căn cước công dân (CCCD) gắn chíp.
+* **NFC Reading**: Đọc thông tin mã hóa bảo mật lưu trữ trong chip của CCCD để đối chiếu thông tin với Bộ Công An.
+* **Liveness Detection & Face Matching**: Kiểm tra khuôn mặt sống (chống giả mạo dạng ảnh/video/mặt nạ) và so khớp ảnh selfie của khách hàng với ảnh lưu trong chip CCCD.
+* **AML & Blacklist Screening**: Tự động lọc danh sách cấm, phòng chống rửa tiền, danh sách nợ xấu CIC.
+
+---
+
+## 2. CÁC TÁC NHÂN THAM GIA HỆ THỐNG (ACTORS)
+
+| STT | Tác nhân (Actor) | Loại (Type) | Mô tả vai trò và quyền hạn |
+| :--- | :--- | :--- | :--- |
+| 1 | **Khách hàng vãng lai** *(Prospective Customer)* | Con người (User) | Người dùng chưa có tài khoản tại ngân hàng, thực hiện quy trình đăng ký mở tài khoản trực tuyến trên ứng dụng Mobile Banking. |
+| 2 | **Kiểm soát viên eKYC** *(eKYC Checker)* | Con người (User) | Nhân viên Backoffice của ngân hàng, chịu trách nhiệm phê duyệt thủ công các hồ sơ mở tài khoản bị hệ thống đưa vào trạng thái nghi vấn hoặc cảnh báo (Pending Approval). |
+| 3 | **Quản trị viên hệ thống** *(System Admin)* | Con người (User) | Quản trị viên quản lý cấu hình hệ thống, quản lý người dùng Backoffice, thiết lập hạn mức và các quy tắc nghiệp vụ (Business Rules). |
+| 4 | **Hệ thống OCR & NFC API** *(OCR/NFC Engine)* | Hệ thống bên ngoài (System) | Dịch vụ phân tích hình ảnh giấy tờ tùy thân và đọc dữ liệu mã hóa lưu trữ trong chip CCCD qua kết nối NFC. |
+| 5 | **Hệ thống Face Match & Liveness API** | Hệ thống bên ngoài (System) | Dịch vụ kiểm tra thực thể sống (Liveness) của người dùng và thực hiện so khớp khuôn mặt selfie với ảnh gốc trong chip CCCD. |
+| 6 | **Cơ sở dữ liệu Quốc gia về Dân cư** | Hệ thống bên ngoài (System) | Hệ thống xác thực thông tin CCCD gắn chip thuộc Bộ Công An (qua cổng tích hợp trung gian hoặc VNeID). |
+| 7 | **Hệ thống AML & Blacklist Screening** | Hệ thống nội bộ (System) | Hệ thống rà soát tên khách hàng và thông tin định danh với danh sách đen rửa tiền (AML), khủng bố, cấm vận, và danh sách khách hàng nợ xấu (CIC). |
+| 8 | **Hệ thống Core Banking** | Hệ thống nội bộ (System) | Hệ thống ngân hàng lõi thực hiện khởi tạo hồ sơ khách hàng (CIF), số tài khoản thanh toán và các dịch vụ đi kèm. |
+| 9 | **SMS & Email Gateway** | Hệ thống bên ngoài (System) | Dịch vụ gửi mã OTP xác thực và thông báo kết quả (tên đăng nhập, mật khẩu tạm thời) đến khách hàng. |
+
+---
+
+## 3. LUỒNG NGHIỆP VỤ TỪNG BƯỚC (BUSINESS FLOW)
+
+### 3.1. Sơ đồ luồng nghiệp vụ tổng quát (Mermaid Sequence Diagram)
+Dưới đây là luồng nghiệp vụ tương tác giữa Khách hàng và các hệ thống trong quy trình đăng ký eKYC thành công (Happy Path) và luồng xử lý ngoại lệ chuyển phê duyệt thủ công.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor KH as Khách hàng
+    participant App as Mobile App
+    participant BE as Hệ thống eKYC (BE)
+    participant ThirdParty as OCR/Liveness API
+    participant AML as Hệ thống AML/Blacklist
+    participant Core as Core Banking
+    actor Checker as Kiểm soát viên (Backoffice)
+
+    KH->>App: 1. Nhập Số điện thoại & Nhận OTP
+    App->>BE: Gửi yêu cầu xác thực OTP
+    BE-->>App: Xác thực OTP thành công
+    
+    KH->>App: 2. Chụp ảnh CCCD gắn chip (Trước/Sau) & Quét NFC
+    App->>ThirdParty: Gửi ảnh & Dữ liệu NFC giải mã
+    ThirdParty-->>App: Trả về kết quả OCR & Dữ liệu gốc từ Chip
+    App->>KH: Hiển thị thông tin để KH kiểm tra & Xác nhận
+
+    KH->>App: 3. Quay video khuôn mặt (Liveness) & Chụp Selfie
+    App->>ThirdParty: Gửi video/selfie & Ảnh chip để so khớp
+    ThirdParty-->>App: Trả về độ trùng khớp (Face Match Score %) & Đạt Liveness
+
+    KH->>App: 4. Khai báo thông tin bổ sung (Email, Nghề nghiệp, Chi nhánh...)
+    App->>BE: Gửi toàn bộ Hồ sơ Đăng ký mở tài khoản
+    
+    rect rgb(240, 248, 255)
+        note over BE, AML: Bước kiểm tra bảo mật ngầm (Risk Assessment)
+        BE->>AML: Tra cứu AML/Blacklist & Kiểm tra trùng thông tin
+        AML-->>BE: Kết quả: Sạch (Clear) / Trùng / Danh sách đen
+    end
+
+    alt Kết quả tự động HỢP LỆ (Happy Path - Straight Through Processing)
+        BE->>Core: Khởi tạo CIF mới & Số tài khoản thanh toán
+        Core-->>BE: Trả về thông tin CIF & Số tài khoản thành công
+        BE->>App: Hiển thị màn hình mở tài khoản thành công
+        BE->>KH: Gửi SMS/Email thông báo tên đăng nhập & Mật khẩu tạm thời
+    else Kết quả Nghi vấn (Warning/Borderline Face Match)
+        BE->>BE: Đổi trạng thái hồ sơ sang "Chờ duyệt thủ công" (Pending)
+        BE->>App: Hiển thị thông báo "Hồ sơ đang được xem xét trong 15 phút"
+        Checker->>BE: Truy cập Dashboard Backoffice, kiểm tra hình ảnh & thông tin
+        alt Checker phê duyệt
+            Checker->>BE: Xác nhận Phê duyệt
+            BE->>Core: Khởi tạo CIF & Số tài khoản thanh toán
+            Core-->>BE: Thành công
+            BE->>KH: Gửi SMS/Email thông báo kích hoạt tài khoản
+        alt Checker từ chối
+            Checker->>BE: Từ chối lý do: Ảnh mờ/Giấy tờ nghi ngờ
+            BE->>KH: Gửi SMS thông báo lý do từ chối & Yêu cầu thực hiện lại
+        end
+    end
+```
+
+### 3.2. Mô tả luồng nghiệp vụ chi tiết từng bước
+
+1. **Bước 1: Xác thực Số điện thoại khách hàng (OTP)**
+   * Khách hàng tải ứng dụng Mobile Banking, chọn "Mở tài khoản trực tuyến".
+   * Khách hàng nhập số điện thoại cá nhân và chọn đồng ý với Điều khoản sử dụng.
+   * Hệ thống kiểm tra số điện thoại (đảm bảo hoạt động hợp pháp) và gửi mã OTP qua SMS. Khách hàng nhập OTP để xác thực quyền sở hữu số điện thoại.
+
+2. **Bước 2: Quét Căn cước công dân (CCCD) gắn chip & NFC**
+   * Khách hàng chụp ảnh CCCD (Mặt trước và Mặt sau). Hệ thống OCR tự động đọc các trường thông tin hiển thị trên thẻ (Họ tên, Ngày sinh, Số CCCD, Ngày cấp, Quê quán, Địa chỉ thường trú...).
+   * Hệ thống yêu cầu Khách hàng áp sát thẻ CCCD vào đầu đọc NFC của thiết bị di động để đọc dữ liệu mã hóa lưu trong chip (bao gồm dữ liệu cá nhân chi tiết hơn và ảnh chân dung độ phân giải cao do Bộ Công An ký số).
+   * Khách hàng kiểm tra lại thông tin hiển thị và điều chỉnh nếu OCR nhận diện chưa chuẩn xác (chỉ được sửa một số trường cho phép như địa chỉ liên hệ, nghề nghiệp).
+
+3. **Bước 3: Định danh Sinh trắc học (Liveness Detection & Face Match)**
+   * Khách hàng thực hiện quay khuôn mặt theo hướng dẫn thời gian thực của ứng dụng (quay trái, quay phải, nhìn thẳng, mỉm cười...) để hệ thống Liveness xác thực đó là thực thể sống thật sự, không phải ảnh chụp lại hay video tái phát lại.
+   * Hệ thống tiến hành so khớp ảnh Selfie/Video trực tiếp này với ảnh gốc được trích xuất từ dữ liệu chip CCCD (qua NFC). Trả về điểm phần trăm trùng khớp (Face Match Confidence Score).
+
+4. **Bước 4: Bổ sung thông tin nghiệp vụ ngân hàng**
+   * Khách hàng chọn Chi nhánh quản lý tài khoản mong muốn, chọn gói dịch vụ (Tài khoản thanh toán thường, Gói tài khoản số đẹp, Gói thẻ ghi nợ kèm theo).
+   * Khách hàng khai báo thông tin phục vụ công tác Chống rửa tiền (AML/FATCA): Nghề nghiệp, Nguồn thu nhập, Chức vụ (đối với Khách hàng PEP - Chính trị gia/Người có ảnh hưởng chính trị).
+
+5. **Bước 5: Thẩm định tự động & Khởi tạo Tài khoản (STP)**
+   * Hệ thống chạy các tiến trình kiểm tra ngầm:
+     * Truy vấn thông tin khách hàng hiện tại trên Core Banking (tránh trùng lặp Số CCCD).
+     * Truy vấn Danh sách đen (Blacklist), Danh sách PEP, và Danh sách Chống rửa tiền (AML).
+     * Tra cứu thông tin tín dụng CIC nếu đăng ký sản phẩm tín dụng đính kèm.
+   * Nếu tất cả các tiêu chí định danh đều đạt (Face Match > 85%, Không trùng lặp, Không nằm trong Blacklist/AML, Dữ liệu NFC xác thực hợp lệ), hệ thống tự động gọi API sang Core Banking khởi tạo mã Khách hàng (CIF) và Số tài khoản.
+   * Hệ thống tự động kích hoạt tài khoản, gửi SMS chứa tên đăng nhập & mật khẩu tạm thời cho khách hàng.
+
+6. **Bước 6: Chuyển luồng Phê duyệt thủ công (Maker-Checker backoffice)**
+   * Nếu điểm So khớp khuôn mặt nằm trong khoảng nghi vấn (từ 70% đến 85%), hoặc ảnh OCR bị lỗi nhẹ nhưng thông tin NFC hợp lệ, hệ thống chuyển trạng thái sang "Chờ duyệt thủ công".
+   * Kiểm soát viên eKYC (Checker) vào màn hình quản lý, xem xét ảnh chụp gốc, ảnh selfie trực tiếp, kết quả kiểm tra liveness và đối chiếu trực quan để đưa ra quyết định Phê duyệt (Approve) hoặc Từ chối (Reject).
+
+---
+
+## 4. YÊU CẦU CHỨC NĂNG (FUNCTIONAL REQUIREMENTS)
+
+Yêu cầu chức năng của hệ thống eKYC được phân loại theo cấu trúc 3 phân hệ chính: Phân hệ Khách hàng (Mobile App), Phân hệ Backend Xử lý Tự động (eKYC Engine & API Gateway), và Phân hệ Backoffice (Portal dành cho kiểm soát viên).
+
+### 4.1. Phân hệ Khách hàng (Mobile App Front-end)
+* **FR-1.1: Đăng ký & Xác thực OTP**
+  * Hệ thống cho phép người dùng nhập Số điện thoại, Email.
+  * Hệ thống gửi SMS OTP dạng 6 chữ số với thời gian hiệu lực 120 giây. Cho phép nhấn gửi lại OTP sau 60 giây.
+* **FR-1.2: Chụp ảnh giấy tờ tùy thân**
+  * Hệ thống cung cấp khung camera hướng dẫn người dùng đặt CCCD đúng chiều.
+  * Hệ thống tự động phát hiện độ sáng, độ mờ (blur), độ lóa (glare) của ảnh chụp và cảnh báo người dùng chụp lại nếu không đạt tiêu chuẩn.
+* **FR-1.3: Quét thẻ CCCD qua giao tiếp NFC**
+  * Ứng dụng cung cấp giao diện hướng dẫn người dùng áp thẻ CCCD vào mặt lưng điện thoại (vị trí anten NFC) để thực hiện quét dữ liệu.
+  * Ứng dụng hiển thị thanh tiến trình (progress bar) đọc dữ liệu từ chip bảo mật.
+* **FR-1.4: Định danh khuôn mặt (Liveness check)**
+  * Hệ thống mở camera trước và hiển thị vòng tròn định vị khuôn mặt.
+  * Yêu cầu khách hàng thực hiện các hành động ngẫu nhiên (chớp mắt, quay đầu...) để kiểm tra thực thể sống.
+* **FR-1.5: Xác nhận thông tin và Đăng ký sản phẩm**
+  * Hệ thống hiển thị các thông tin trích xuất được từ OCR/NFC để khách hàng kiểm tra lại.
+  * Cho phép khách hàng chọn chi nhánh giao dịch, đăng ký phát hành thẻ vật lý/phi vật lý, chọn số tài khoản số đẹp (nếu có nhu cầu).
+
+### 4.2. Phân hệ Backend Xử lý tự động (eKYC Engine & Core Integration)
+* **FR-2.1: Nhận dạng ký tự quang học (OCR)**
+  * Tự động trích xuất các thông tin từ ảnh chụp CCCD: Họ tên, Số CCCD, Ngày sinh, Giới tính, Quốc tịch, Quê quán, Địa chỉ thường trú, Ngày hết hạn.
+* **FR-2.2: Xác thực chữ ký số NFC**
+  * Thực hiện giải mã dữ liệu chip CCCD và xác thực tính toàn vẹn của dữ liệu bằng Chữ ký số của Bộ Công An (ICAO Certificate).
+* **FR-2.3: So khớp sinh trắc học**
+  * So khớp ảnh selfie chụp từ camera trước với ảnh chân dung kỹ thuật số đọc ra từ chip CCCD. Trả về điểm phần trăm tương đồng.
+* **FR-2.4: Tra cứu phòng chống rửa tiền (AML/Blacklist)**
+  * Tự động gửi thông tin định danh của khách hàng lên hệ thống AML nội bộ/bên thứ ba để quét các danh sách cấm vận và danh sách đen.
+* **FR-2.5: Khởi tạo tài khoản tự động (Core Banking Integration)**
+  * Gọi API Core Banking để tạo CIF mới, mở tài khoản thanh toán VND, đăng ký dịch vụ Internet Banking/Mobile Banking.
+
+### 4.3. Phân hệ quản trị và xử lý thủ công (Backoffice Portal)
+* **FR-3.1: Dashboard Giám sát Hồ sơ**
+  * Hiển thị danh sách hồ sơ đăng ký eKYC theo trạng thái: *Thành công (STP), Chờ duyệt (Pending Approval), Bị từ chối (Rejected)*.
+* **FR-3.2: Chi tiết hồ sơ cần phê duyệt**
+  * Cho phép Kiểm soát viên xem chi tiết hồ sơ bao gồm: thông tin OCR, thông tin đọc từ NFC, ảnh CCCD chụp, ảnh chân dung đọc từ chip, ảnh chụp selfie thực tế, điểm so khớp và các mã cảnh báo lỗi từ hệ thống tự động.
+* **FR-3.3: Phê duyệt/Từ chối hồ sơ**
+  * Cho phép Kiểm soát viên phê duyệt (kích hoạt mở tài khoản trên Core) hoặc từ chối hồ sơ (chọn lý do từ chối mẫu hoặc nhập lý do tùy chỉnh).
+
+---
+
+## 5. YÊU CẦU PHI CHỨC NĂNG (NON-FUNCTIONAL REQUIREMENTS - NFR)
+
+### 5.1. Hiệu năng & Khả năng sẵn sàng (Performance & Availability)
+* **NFR-1.1 (Thời gian phản hồi)**: 
+  * Thời gian xử lý OCR của API bên thứ ba không quá **1.5 giây** cho mỗi mặt giấy tờ.
+  * Thời gian so khớp khuôn mặt và kiểm tra liveness không quá **2.0 giây**.
+  * Tổng thời gian từ lúc khách hàng nhấn "Xác nhận mở tài khoản" đến lúc nhận thông báo tạo tài khoản thành công (bao gồm cả ghi nhận vào Core Banking) phải dưới **5.0 giây** đối với luồng tự động (STP).
+* **NFR-1.2 (Thông lượng hệ thống)**: 
+  * Hệ thống eKYC Engine backend có khả năng hỗ trợ tối thiểu **500 giao dịch đồng thời (TPS)** trong giờ cao điểm.
+* **NFR-1.3 (Tính sẵn sàng)**: 
+  * Tỷ lệ hoạt động liên tục (Uptime) của hệ thống eKYC đạt tối thiểu **99.9%** (24/7/365), thời gian bảo trì hệ thống định kỳ chỉ thực hiện vào khung giờ thấp điểm (từ 2 AM đến 4 AM Chủ nhật) và phải thông báo trước.
+
+### 5.2. Độ chính xác của thuật toán (Accuracy Metrics)
+* **NFR-2.1 (Độ chính xác OCR)**: Tỷ lệ nhận dạng ký tự đúng trên giấy tờ CCCD không bị mờ/hỏng đạt tối thiểu **98.5%**.
+* **NFR-2.2 (Chất lượng so khớp sinh trắc học)**:
+  * **FRR (False Rejection Rate)**: Tỷ lệ từ chối sai (người thật bị từ chối) phải thấp hơn **1.0%**.
+  * **FAR (False Acceptance Rate)**: Tỷ lệ chấp nhận sai (giả mạo khuôn mặt được phê duyệt vượt qua) phải thấp hơn **0.001%** (Tỷ lệ cực thấp để đảm bảo an toàn ngân hàng).
+
+### 5.3. Bảo mật thông tin & Tuân thủ pháp lý (Security & Compliance)
+* **NFR-3.1 (Mã hóa dữ liệu truyền tải & lưu trữ)**:
+  * Toàn bộ dữ liệu truyền tải giữa Thiết bị di động của Khách hàng, Backend eKYC, và các bên thứ ba phải được mã hóa bằng giao thức **TLS 1.3**.
+  * Dữ liệu nhạy cảm lưu trữ trong Cơ sở dữ liệu (Số CCCD, Số điện thoại, Ảnh chân dung, Ảnh giấy tờ) phải được mã hóa bằng thuật toán **AES-256** ở cấp độ trường thông tin (Field-level encryption).
+* **NFR-3.2 (Bảo vệ dữ liệu cá nhân)**:
+  * Tuân thủ nghiêm ngặt **Nghị định 13/2023/NĐ-CP** về Bảo vệ dữ liệu cá nhân. Hệ thống không được lưu trữ thông tin sinh trắc học thô (raw biometric data - bản đồ điểm khuôn mặt) của khách hàng sau khi quá trình so khớp hoàn tất; chỉ lưu trữ hình ảnh chân dung đã được mã hóa làm đối chứng hồ sơ và kết quả điểm so khớp.
+  * Tách biệt quyền truy cập cơ sở dữ liệu lưu trữ hình ảnh hồ sơ khách hàng. Chỉ có các Kiểm soát viên được phân quyền rõ ràng mới có thể xem ảnh giấy tờ và selfie của khách hàng phục vụ cho kiểm tra nghiệp vụ.
+* **NFR-3.3 (Bảo mật phiên giao dịch)**:
+  * Thời gian hết hạn của một phiên eKYC trên Mobile App là **10 phút**. Nếu khách hàng không hoàn thành quy trình trong thời gian này, phiên sẽ bị hủy và toàn bộ thông tin đã nhập tạm thời sẽ bị xóa khỏi bộ nhớ đệm ứng dụng.
+
+---
+
+## 6. CÁC GIẢ ĐỊNH VÀ QUY TẮC NGHIỆP VỤ (ASSUMPTIONS & BUSINESS RULES)
+
+### 6.1. Giả định hệ thống (Assumptions)
+* Khách hàng sử dụng thiết bị di động hoạt động bình thường, có camera trước/sau và hỗ trợ tính năng NFC.
+* Kết nối mạng Internet của khách hàng ổn định trong suốt quá trình thực hiện định danh điện tử.
+* Dịch vụ xác thực dữ liệu của Bộ Công An hoặc các đối tác OCR/Liveness cung cấp API hoạt động ổn định và có thời gian Uptime tối thiểu 99.5%.
+
+### 6.2. Quy tắc nghiệp vụ ngân hàng (Business Rules)
+
+* **BR-01 (Quy định Độ tuổi)**: Khách hàng đăng ký mở tài khoản trực tuyến qua eKYC bắt buộc phải từ đủ **18 tuổi trở lên** tại thời điểm đăng ký (Hệ thống tự động tính tuổi dựa trên Ngày sinh trắc học từ CCCD so với ngày hiện tại).
+* **BR-02 (Loại Giấy tờ Chấp nhận)**: Hệ thống chỉ chấp nhận loại giấy tờ duy nhất là **Căn cước công dân gắn chíp** còn thời hạn sử dụng. Không chấp nhận Chứng minh nhân dân cũ hoặc các giấy tờ khác.
+* **BR-03 (Quy tắc Duy nhất thông tin)**: Một số CCCD chỉ được liên kết với **duy nhất 01 mã định danh Khách hàng (CIF)** và một số điện thoại tại ngân hàng. Trường hợp số CCCD hoặc Số điện thoại đã tồn tại trong hệ thống Core Banking, ứng dụng phải chặn luồng đăng ký mới và hướng dẫn khách hàng liên hệ hotline.
+* **BR-04 (Hạn mức tài khoản eKYC)**:
+  * Tài khoản mở trực tuyến qua eKYC sẽ bị giới hạn hạn mức giao dịch ghi nợ tối đa là **100.000.000 VND (Một trăm triệu đồng)/tháng/khách hàng**.
+  * Để tăng hạn mức, khách hàng cần thực hiện xác thực bổ sung qua NFC kết nối Cơ sở dữ liệu Quốc gia về Dân cư (VNeID định danh mức độ 2) trên App hoặc đến trực tiếp Quầy giao dịch.
+* **BR-05 (Quy tắc Phê duyệt tự động - STP)**:
+  * Hồ sơ eKYC sẽ được duyệt tự động chuyển sang Core Banking mở tài khoản ngay lập tức nếu thỏa mãn đầy đủ các điều kiện sau:
+    1. Trạng thái xác thực chữ ký số NFC của thẻ CCCD đạt: **Hợp lệ (Valid)**.
+    2. Điểm so khớp khuôn mặt (Face Match Score) **>= 85%**.
+    3. Trạng thái kiểm tra thực thể sống khuôn mặt (Liveness Check) đạt: **Thành công (Passed)**.
+    4. Không trùng lặp Số điện thoại và Số CCCD trên hệ thống Core Banking.
+    5. Kết quả quét AML/Blacklist đạt: **Không trùng khớp (No Match)**.
+* **BR-06 (Quy tắc Phê duyệt thủ công - Manual Approval)**:
+  * Hồ sơ sẽ được định tuyến sang hàng đợi duyệt của Kiểm soát viên (Checker) khi rơi vào một trong các trường hợp sau:
+    1. Điểm so khớp khuôn mặt nằm trong khoảng **từ 70% đến dưới 85%**.
+    2. Điểm so khớp khuôn mặt >= 85% nhưng hệ thống phát hiện nghi vấn trùng tên với danh sách đen AML ở mức độ thấp (fuzzy match score > 70%).
+    3. Ảnh chụp CCCD có dấu hiệu bị mờ góc hoặc bị nghi ngờ giả mạo nhưng các dữ liệu NFC đọc được hoàn toàn hợp lệ.
+* **BR-07 (Quy tắc Từ chối tự động)**:
+  * Hệ thống lập tức từ chối hồ sơ đăng ký và thông báo lỗi rõ ràng cho khách hàng mà không chuyển sang Backoffice trong các trường hợp:
+    1. CCCD gắn chip đã hết hạn sử dụng.
+    2. Điểm so khớp khuôn mặt **< 70%**.
+    3. Kết quả kiểm tra Liveness trả về: **Giả mạo (Failed/Spoof detected)**.
+    4. Trùng khớp hoàn toàn thông tin định danh với đối tượng trong Danh sách đen AML/Khủng bố.
+
+---
+
+## 7. DANH SÁCH USER STORY
+
+Dưới đây là danh sách các User Story cốt lõi của hệ thống mở tài khoản trực tuyến qua eKYC, được xây dựng theo tiêu chuẩn phát triển Agile.
+
+### US-01: Xác thực số điện thoại qua OTP
+* **User Story**: 
+  * **As a** Khách hàng vãng lai,
+  * **I want to** nhận và xác thực mã OTP gửi về số điện thoại cá nhân của mình,
+  * **So that** tôi có thể xác minh quyền sở hữu số điện thoại và tiếp tục quy trình mở tài khoản bảo mật.
+* **Tiêu chí nghiệm thu (Acceptance Criteria - AC)**:
+  * **AC1**: Trên giao diện đăng ký, khách hàng nhập số điện thoại (đúng định dạng 10 chữ số tại Việt Nam). Hệ thống hiển thị nút "Gửi mã OTP".
+  * **AC2**: Mã OTP gồm 6 chữ số ngẫu nhiên được gửi qua SMS đến số điện thoại đăng ký trong vòng tối đa 10 giây kể từ khi khách hàng yêu cầu.
+  * **AC3**: Khách hàng nhập đúng OTP trong vòng 120 giây (có đồng hồ đếm ngược trên giao diện). Hệ thống chuyển khách hàng sang bước tiếp theo.
+  * **AC4**: Nếu khách hàng nhập sai OTP quá 3 lần liên tiếp, hệ thống khóa tính năng đăng ký bằng số điện thoại này trong vòng 15 phút.
+
+### US-02: Chụp ảnh CCCD và trích xuất thông tin tự động qua OCR
+* **User Story**:
+  * **As a** Khách hàng vãng lai,
+  * **I want to** chụp ảnh mặt trước và mặt sau thẻ CCCD gắn chip để hệ thống tự động điền các thông tin cá nhân của tôi,
+  * **So that** tôi không phải mất thời gian gõ tay thủ công toàn bộ các thông tin này và tránh sai sót.
+* **Tiêu chí nghiệm thu (Acceptance Criteria - AC)**:
+  * **AC1**: Ứng dụng hiển thị khung chữ nhật hướng dẫn đặt CCCD khớp với camera. Tự động chụp khi ảnh rõ nét (hoặc cho phép bấm nút chụp).
+  * **AC2**: Sau khi chụp 2 mặt, hệ thống Backend xử lý OCR trong tối đa 1.5 giây và tự động điền các thông tin: *Họ và tên, Số CCCD, Ngày sinh, Giới tính, Quê quán, Địa chỉ thường trú, Ngày hết hạn* vào biểu mẫu hiển thị.
+  * **AC3**: Hệ thống hiển thị rõ ràng các trường thông tin trích xuất được để khách hàng kiểm tra. Các trường như Họ tên, Số CCCD, Ngày sinh sẽ được khóa (chỉ đọc) để tránh sửa đổi dữ liệu gốc của giấy tờ tùy thân.
+  * **AC4**: Nếu ảnh chụp bị mờ, mất góc, lóa sáng hoặc không nhận diện được loại giấy tờ hợp lệ, hệ thống hiển thị thông báo lỗi chi tiết (ví dụ: "Ảnh bị mờ, vui lòng chụp lại nơi đủ ánh sáng") và cho phép chụp lại.
+
+### US-03: Đọc dữ liệu thẻ chip CCCD bằng kết nối NFC
+* **User Story**:
+  * **As a** Khách hàng vãng lai có thiết bị hỗ trợ NFC,
+  * **I want to** quét thẻ CCCD của tôi bằng cách chạm thẻ vào điện thoại,
+  * **So that** tôi có thể cung cấp dữ liệu định danh gốc có chữ ký số của Bộ Công An, tăng độ tin cậy của hồ sơ để được phê duyệt tự động ngay lập tức.
+* **Tiêu chí nghiệm thu (Acceptance Criteria - AC)**:
+  * **AC1**: Ứng dụng tự động kiểm tra thiết bị của khách hàng có hỗ trợ NFC hay không. Nếu không hỗ trợ NFC, hiển thị thông báo chuyển hướng khách hàng sang luồng eKYC thường (cần duyệt thủ công) hoặc ra quầy.
+  * **AC2**: Hiển thị hướng dẫn trực quan (hình ảnh động/video ngắn) mô tả cách đặt vị trí CCCD tiếp xúc đầu đọc NFC của điện thoại.
+  * **AC3**: Hệ thống thực hiện kết nối, đọc dữ liệu được mã hóa trong chip CCCD bao gồm thông tin cá nhân cơ bản và file ảnh chân dung chất lượng cao. Quá trình đọc diễn ra không quá 5 giây và hiển thị tiến trình (%).
+  * **AC4**: Nếu kết nối NFC bị ngắt quãng giữa chừng, hệ thống đưa ra thông báo "Kết nối bị gián đoạn, vui lòng giữ nguyên thẻ và thử lại".
+
+### US-04: Định danh khuôn mặt và Xác thực Liveness
+* **User Story**:
+  * **As a** Khách hàng vãng lai,
+  * **I want to** thực hiện quay khuôn mặt trước camera trước của điện thoại,
+  * **So that** hệ thống xác nhận tôi là chủ sở hữu thực sự của giấy tờ và đảm bảo không có ai giả mạo tôi để mở tài khoản.
+* **Tiêu chí nghiệm thu (Acceptance Criteria - AC)**:
+  * **AC1**: Ứng dụng kích hoạt camera trước, hiển thị khung hình tròn căn chỉnh khuôn mặt khách hàng và hướng dẫn bằng giọng nói/văn bản tiếng Việt.
+  * **AC2**: Hệ thống kiểm tra Liveness thành công, xác nhận đây là khuôn mặt của người thực tế tại thời điểm giao dịch, không phải là ảnh chụp, video phát lại hoặc mặt nạ 3D giả mạo.
+  * **AC3**: Hệ thống gọi API so khớp ảnh chụp Selfie trực tiếp với ảnh chân dung đọc được từ chip CCCD. Trả về điểm số tương đồng (%).
+  * **AC4**: Nếu phát hiện gian lận (Liveness fail) hoặc điểm so khớp khuôn mặt < 70%, hệ thống từ chối hồ sơ ngay lập tức và đưa ra thông báo lịch sự yêu cầu khách hàng thực hiện lại hoặc liên hệ hotline.
+
+### US-05: Khai báo thông tin bổ sung và Đăng ký sản phẩm
+* **User Story**:
+  * **As a** Khách hàng vãng lai,
+  * **I want to** khai báo các thông tin nghề nghiệp, địa chỉ liên lạc và lựa chọn các gói dịch vụ (số tài khoản, thẻ),
+  * **So that** ngân hàng có đầy đủ thông tin thiết lập hồ sơ giao dịch và cung cấp đúng dịch vụ tôi mong muốn.
+* **Tiêu chí nghiệm thu (Acceptance Criteria - AC)**:
+  * **AC1**: Khách hàng có thể nhập địa chỉ liên hệ/địa chỉ nhận thẻ vật lý (nếu chọn phát hành thẻ). Hệ thống hỗ trợ dropdown chọn Tỉnh/Thành phố, Quận/Huyện, Phường/Xã để chuẩn hóa dữ liệu.
+  * **AC2**: Khách hàng chọn nghề nghiệp, chức vụ, lĩnh vực hoạt động từ danh mục có sẵn. Bắt buộc tích chọn cam kết không thuộc nhóm người có ảnh hưởng chính trị (PEP) và không chịu thuế Hoa Kỳ (FATCA).
+  * **AC3**: Khách hàng được lựa chọn Mở tài khoản thanh toán số ngẫu nhiên (miễn phí) hoặc tìm kiếm/chọn số tài khoản đẹp theo sở thích (ngày sinh, số điện thoại, số phong thủy - có hiển thị phí kèm theo).
+
+### US-06: Phê duyệt hồ sơ tự động (Straight Through Processing - STP)
+* **User Story**:
+  * **As a** Khách hàng vãng lai,
+  * **I want to** nhận được tài khoản ngân hàng số hoạt động ngay lập tức sau khi hoàn thành eKYC thành công,
+  * **So that** tôi có thể thực hiện giao dịch chuyển tiền/thanh toán ngay mà không cần chờ đợi nhân viên ngân hàng phê duyệt thủ công.
+* **Tiêu chí nghiệm thu (Acceptance Criteria - AC)**:
+  * **AC1**: Đối với các hồ sơ eKYC thỏa mãn hoàn toàn Quy tắc duyệt tự động BR-05, hệ thống Backend tự động gửi yêu cầu khởi tạo CIF và Tài khoản thanh toán sang Core Banking.
+  * **AC2**: Thời gian khởi tạo tài khoản và kích hoạt Digital Banking hoàn tất trong vòng 3 giây kể từ khi khách hàng hoàn thành bước đăng ký cuối cùng.
+  * **AC3**: Hệ thống kích hoạt trạng thái tài khoản hoạt động bình thường trên ứng dụng, đồng thời tự động kích hoạt gửi SMS/Email chứa thông tin tài khoản và thông tin đăng nhập Mobile Banking tạm thời cho khách hàng.
+
+### US-07: Hàng đợi phê duyệt thủ công dành cho Kiểm soát viên eKYC
+* **User Story**:
+  * **As a** Kiểm soát viên eKYC (Checker),
+  * **I want to** xem danh sách các hồ sơ eKYC bị hệ thống nghi vấn và cần phê duyệt thủ công,
+  * **So that** tôi có thể thẩm định trực quan các trường hợp cận biên (borderline), giảm tỷ lệ từ chối sai đối với những khách hàng hợp lệ nhưng gặp lỗi kỹ thuật chụp ảnh.
+* **Tiêu chí nghiệm thu (Acceptance Criteria - AC)**:
+  * **AC1**: Kiểm soát viên đăng nhập vào hệ thống Backoffice, truy cập danh mục "Hàng đợi duyệt eKYC". Danh sách hồ sơ tự động hiển thị theo thứ tự thời gian nộp (FIFO), có bộ lọc theo mã hồ sơ, số CCCD, hoặc mức độ cảnh báo.
+  * **AC2**: Khi nhấn vào chi tiết một hồ sơ, màn hình so sánh hiển thị trực quan ảnh chụp CCCD, ảnh chân dung gốc, ảnh selfie trực tiếp, kết quả kiểm tra liveness và điểm so khớp sinh trắc học.
+  * **AC3**: Checker có nút chức năng: **Phê duyệt** (Approve) và **Từ chối** (Reject). Khi bấm Từ chối, bắt buộc phải chọn lý do từ chối để hệ thống lưu log và gửi thông báo phù hợp cho khách hàng.
+
+---
+
+## 8. DANH SÁCH USE CASE
+
+### 8.1. Danh sách các Use Case chính
+
+1. **UC-01**: Xác thực số điện thoại đăng ký (OTP verification)
+2. **UC-02**: Đọc và trích xuất thông tin giấy tờ tùy thân (OCR & NFC Scan)
+3. **UC-03**: Định danh sinh trắc học khuôn mặt (Liveness & Face matching)
+4. **UC-04**: Đăng ký dịch vụ ngân hàng & Chọn số tài khoản đẹp
+5. **UC-05**: Thẩm định phòng chống rửa tiền (Run AML/Blacklist screening)
+6. **UC-06**: Duyệt hồ sơ eKYC thủ công (Backoffice manual approval)
+7. **UC-07**: Cấu hình các tham số và luật nghiệp vụ (Configure business rules)
+
+---
+
+### 8.2. Tài liệu đặc tả Use Case chi tiết (Use Case Specifications)
+
+#### USE CASE 02 (UC-02): ĐỌC VÀ TRÍCH XUẤT THÔNG TIN GIẤY TỜ TÙY THÂN (OCR & NFC SCAN)
+
+* **Tác nhân chính (Primary Actor)**: Khách hàng vãng lai.
+* **Tác nhân hỗ trợ (Supporting Actors)**: Hệ thống OCR & NFC API, Hệ thống eKYC Backend.
+* **Mục tiêu (Goal)**: Trích xuất và xác thực thông tin từ thẻ CCCD gắn chip bằng OCR và công nghệ NFC nhằm cung cấp dữ liệu định danh chính xác, có chữ ký số của Bộ Công An.
+* **Điều kiện tiên quyết (Pre-conditions)**:
+  1. Thiết bị di động của Khách hàng hỗ trợ công nghệ kết nối NFC và tính năng này đang được bật.
+  2. Khách hàng đã hoàn thành bước xác thực Số điện thoại qua OTP (UC-01).
+* **Điều kiện kết thúc (Post-conditions)**:
+  * **Thành công**: Thông tin cá nhân của khách hàng được trích xuất hoàn toàn và xác thực chữ ký số thành công. Dữ liệu được lưu trữ tạm thời trong phiên đăng ký để phục vụ các bước tiếp theo.
+  * **Thất bại**: Hồ sơ không ghi nhận được thông tin hợp lệ từ giấy tờ. Khách hàng nhận được cảnh báo lỗi chi tiết và phải thực hiện lại quy trình hoặc chuyển luồng xử lý ngoại lệ.
+
+##### Luồng xử lý chính (Main Flow - Happy Path)
+1. Ứng dụng di động hiển thị màn hình yêu cầu khách hàng chụp ảnh CCCD gắn chip.
+2. Khách hàng chụp ảnh Mặt trước của CCCD.
+3. Khách hàng chụp ảnh Mặt sau của CCCD.
+4. Hệ thống Backend gửi hai bức ảnh này lên hệ thống OCR API. OCR API xử lý thành công, trả về thông tin dạng văn bản và lưu trữ ảnh chụp.
+5. Ứng dụng di động hiển thị thông báo yêu cầu khách hàng đặt thẻ CCCD sát vào mặt lưng điện thoại để bắt đầu kết nối NFC.
+6. Khách hàng áp thẻ CCCD vào điện thoại và giữ nguyên.
+7. Ứng dụng thực hiện đọc dữ liệu mã hóa lưu trong chip (bao gồm thông tin cá nhân và ảnh chân dung gốc) trong vòng 3-5 giây.
+8. Hệ thống Backend gửi chữ ký số dữ liệu NFC lên đối tác xác thực để kiểm tra tính toàn vẹn (hợp pháp của thẻ CCCD gắn chip). Kết quả xác thực trả về là Hợp lệ (Valid).
+9. Ứng dụng hiển thị màn hình tổng hợp thông tin trích xuất từ OCR/NFC để Khách hàng xác nhận thông tin cá nhân.
+10. Khách hàng kiểm tra và nhấn "Xác nhận và tiếp tục".
+
+##### Các luồng ngoại lệ (Exception Flows)
+* **Luồng ngoại lệ 2a/3a: Ảnh chụp không đạt chất lượng (Mờ/Mất góc/Lóa sáng)**
+  * *Hành động của hệ thống*: OCR API phát hiện ảnh chụp không đạt chuẩn chất lượng và trả về mã lỗi tương ứng.
+  * *Hành động của ứng dụng*: Hiển thị thông báo cụ thể (Ví dụ: "Ảnh mặt trước bị lóa sáng, vui lòng chụp lại") và quay lại bước chụp ảnh của mặt đó.
+* **Luồng ngoại lệ 6a: Thiết bị di động bị ngắt kết nối NFC trong khi đọc dữ liệu**
+  * *Hành động của ứng dụng*: Nhận biết kết nối NFC bị đứt gãy, dừng thanh tiến trình, hiển thị màn hình báo lỗi: "Đọc dữ liệu chip bị gián đoạn. Vui lòng giữ cố định thẻ CCCD và thử lại".
+  * *Hành động của khách hàng*: Nhấn nút "Thực hiện lại" và giữ cố định thẻ để hệ thống quét lại NFC từ đầu.
+* **Luồng ngoại lệ 8a: Chữ ký số dữ liệu NFC không hợp lệ (Thẻ CCCD giả mạo)**
+  * *Hành động của hệ thống*: API xác thực chữ ký số trả về trạng thái "Không hợp lệ / Dữ liệu đã bị can thiệp".
+  * *Hành động của ứng dụng*: Từ chối tiếp tục quy trình eKYC trực tuyến của khách hàng ngay lập tức. Hiển thị thông báo lỗi hệ thống và ghi nhận log bảo mật đặc biệt gửi lên Dashboard quản trị viên.
+
+---
+
+#### USE CASE 06 (UC-06): DUYỆT HỒ SƠ eKYC THỦ CÔNG (BACKOFFICE MANUAL APPROVAL)
+
+* **Tác nhân chính (Primary Actor)**: Kiểm soát viên eKYC (eKYC Checker).
+* **Tác nhân hỗ trợ (Supporting Actors)**: Hệ thống eKYC Backend, Core Banking.
+* **Mục tiêu (Goal)**: Kiểm soát viên thẩm định trực quan hồ sơ eKYC bị cảnh báo lỗi nhẹ (nằm trong vùng nghi vấn) và đưa ra quyết định Phê duyệt (mở tài khoản) hoặc Từ chối hồ sơ đăng ký.
+* **Điều kiện tiên quyết (Pre-conditions)**:
+  1. Hồ sơ eKYC của khách hàng đã hoàn thành các bước nhập liệu nhưng kết quả phân tích tự động rơi vào vùng cần kiểm duyệt thủ công (theo quy tắc BR-06).
+  2. Kiểm soát viên eKYC đã đăng nhập thành công vào Hệ thống Backoffice Portal với đúng vai trò và quyền hạn được phân.
+* **Điều kiện kết thúc (Post-conditions)**:
+  * **Thành công**: Hồ sơ khách hàng được chuyển trạng thái thành "Đã phê duyệt". Core Banking tạo CIF/Tài khoản thành công và gửi thông báo kích hoạt đến khách hàng.
+  * **Thất bại**: Hồ sơ bị từ chối mở tài khoản, chuyển trạng thái "Đã từ chối", hệ thống gửi SMS thông báo lý do từ chối cho khách hàng và lưu log audit đầy đủ.
+
+##### Luồng xử lý chính (Main Flow - Happy Path)
+1. Kiểm soát viên truy cập màn hình "Hàng đợi duyệt eKYC".
+2. Hệ thống hiển thị danh sách hồ sơ đang ở trạng thái "Chờ duyệt thủ công".
+3. Kiểm soát viên lựa chọn một hồ sơ cụ thể dựa trên thời gian nộp cũ nhất để xử lý.
+4. Hệ thống hiển thị chi tiết hồ sơ eKYC của khách hàng, bao gồm:
+   * Ảnh chụp CCCD (2 mặt) đối chiếu với ảnh chân dung đọc từ NFC.
+   * Ảnh Selfie trực tiếp đối chiếu với ảnh chân dung đọc từ NFC.
+   * Điểm số Face Match (ví dụ: 78%).
+   * Lý do hồ sơ bị giữ lại duyệt thủ công (ví dụ: Điểm so khớp thấp hơn ngưỡng STP).
+   * Danh sách thông tin cá nhân OCR so với dữ liệu gốc NFC.
+5. Kiểm soát viên kiểm tra trực quan bằng mắt: Xác nhận ảnh selfie và ảnh trên CCCD là cùng một người, giấy tờ tùy thân chụp rõ nét, thông tin khớp hoàn toàn.
+6. Kiểm soát viên nhấn nút **"Phê duyệt (Approve)"** và nhập ghi chú (nếu cần).
+7. Hệ thống hiển thị hộp thoại xác nhận. Kiểm soát viên nhấn "Xác nhận".
+8. Hệ thống Backend tự động gọi sang Core Banking để tạo thông tin CIF và Tài khoản thanh toán cho Khách hàng.
+9. Core Banking thực hiện thành công và trả về số CIF, số tài khoản cho Backend.
+10. Hệ thống cập nhật trạng thái hồ sơ thành "Thành công (STP_Manual)". Gửi Email/SMS tự động đến khách hàng thông báo tài khoản đã được kích hoạt sử dụng kèm thông tin đăng nhập tạm thời.
+11. Hệ thống tự động chuyển Kiểm soát viên quay lại màn hình danh sách hàng đợi hồ sơ.
+
+##### Các luồng ngoại lệ (Exception Flows)
+* **Luồng ngoại lệ 5a: Kiểm soát viên xác định hồ sơ không đạt yêu cầu**
+  * *Hành động của kiểm soát viên*: Phát hiện ảnh selfie và ảnh CCCD khác nhau rõ rệt, hoặc ảnh CCCD bị nhòe mờ không thể xác định tính trung thực. Kiểm soát viên nhấn nút **"Từ chối (Reject)"**.
+  * *Hành động của hệ thống*: Yêu cầu Kiểm soát viên chọn lý do từ chối mẫu từ danh mục (Ảnh chân dung không trùng khớp, Ảnh giấy tờ mờ lóa, Giấy tờ có dấu hiệu chỉnh sửa...) và nhập mô tả chi tiết.
+  * *Hành động của hệ thống Backend*: Cập nhật trạng thái hồ sơ thành "Đã từ chối (Rejected)". Gửi SMS đến số điện thoại đăng ký của khách hàng thông báo hồ sơ bị từ chối kèm lý do cụ thể và hướng dẫn thực hiện lại.
+* **Luồng ngoại lệ 8a: Lỗi kết nối hệ thống Core Banking**
+  * *Hành động của hệ thống*: API gọi sang Core Banking bị timeout hoặc báo lỗi hệ thống ngân hàng lõi không khả dụng.
+  * *Hành động của hệ thống Backend*: Tự động phục hồi trạng thái hồ sơ về "Chờ xử lý lại", hiển thị cảnh báo lỗi kết nối Core Banking cho Kiểm soát viên trên màn hình.
+
+
